@@ -2,7 +2,7 @@
 title: "Forecasting Purchasing Managers' Indices"
 date: 2026-12-03
 permalink: /posts/2026/12/gjo-pmi-model/
-excerpt: "Good Judgment Open's PMI questions, with a model and judgments so far."
+excerpt: "A model and reasoning to answer Good Judgment Open's PMI questions."
 mathjax: true
 tags:
   - forecasting
@@ -38,7 +38,7 @@ To correctly predict a PMI, one must first understand the components that produc
 The PMI comes from surveys of senior purchasing executives, which are processed by economists at S&P. After processing the surveys, S&P builds headline indices for manufacturing and services PMIs. These PMIs have different components. The manufacturing PMI is a weighted average of the following five indices:
 
 | Index | Weight |
-|--------------------------------------------------------|----------------|
+|------------------------------------------------------|------------------|
 | New orders | 30% |
 | Output | 25% |
 | Employment | 20% |
@@ -71,9 +71,7 @@ The estimate for each country and PMI type is based on many overlapping windows 
 
 Compiling these estimates, I first noticed that deviations of manufacturing PMIs persist in the model much longer than services PMIs. Specifically, 93% of a country's manufacturing PMI deviation at $$t+1$$ persists from time $$t$$, while 76% of a services PMI deviation holds. So, in concrete terms, if a manufacturing PMI is 2 points above average, the model expects it to be 1.9 points above average one month later, while a 2 point deviation in services PMI would yield an expectation of 1.5 points above. The graph shows a much more rapid decay of services PMI over time.
 
-<figure>
-<img src="/images/posts/gjo-pmi-model/persistence.png" alt="Line chart: the share of a PMI deviation remaining after one to five months falls from 93 to 67 percent for manufacturing and from 76 to 21 percent for services." width="100%" />
-</figure>
+<figure><img src="/images/posts/gjo-pmi-model/persistence.png" alt="Line chart: the share of a PMI deviation remaining after one to five months falls from 93 to 67 percent for manufacturing and from 76 to 21 percent for services." width="100%"/></figure>
 
 On an economic theory level, this makes some sense. Manufacturing businesses are slower moving and slower to respond than services businesses, and some of the components of the manufacturing measure like delivery times and stocks of purchases would be expected to be rather stable. One would also expect more stability in a measure that is derived from more components, like the manufacturing PMI is.
 
@@ -99,15 +97,11 @@ Inside information enters into the model as a single scalar that moves the mean 
 
 I needed to build a full distribution of potential PMIs to answer the binned probability question posed by GJO. To do this, I use a Student's $$t$$ distribution, which modifies the standard normal distribution to have fatter tails, weighing extreme events as more likely to account for the uncertainty associated with complicated economic phenomena. I use the forecast's mean as the center of a Student's $$t$$ distribution with 5 degrees of freedom, modify its standard deviation to match the model's, and derive each bin's probability as the area under the curve of each bin's bounds.
 
-<figure>
-<img src="/images/posts/gjo-pmi-model/t-example-1.png" alt="A t distribution centered at 49.3 split into two-point bins, with the probability of each bin printed above it; the 48 to 50 bin holds 45 percent." width="100%" />
-</figure>
+<figure><img src="/images/posts/gjo-pmi-model/t-example-1.png" alt="A t distribution centered at 49.3 split into two-point bins, with the probability of each bin printed above it; the 48 to 50 bin holds 45 percent." width="100%"/></figure>
 
 A perfectly calibrated model assigns a probability of each event happening exactly the proportion of that event taking place, i.e. an event with a 20% forecast happens 20% of the time, an event with a 40% forecast happens 40% of the time, etc.
 
-<figure>
-<img src="/images/posts/gjo-pmi-model/calibration-1.png" alt="Calibration plot: observed against predicted bin probabilities for manufacturing and services, both close to the 45-degree line." width="100%" />
-</figure>
+<figure><img src="/images/posts/gjo-pmi-model/calibration-1.png" alt="Calibration plot: observed against predicted bin probabilities for manufacturing and services, both close to the 45-degree line." width="100%"/></figure>
 
 I backtest by refitting the model with one year removed, forecasting, for each month of that year, three to five months ahead. I did this for each year from 2016 to 2026, except for the COVID years for 2020 and 2021. In doing so, I found my model for services PMI to be overconfident, predicting PMIs within the 50% confidence interval just 41% of the time. So, I added a 1.2x spread to widen the predicted values.
 

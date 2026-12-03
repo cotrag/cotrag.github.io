@@ -63,9 +63,9 @@ $$
 
 Where $$b_h$$ is the share of today's deviation that survives $$h$$ months.
 
-Most economic forecasts, including PMIs, start with a first-order autoregression, where each month keeps a fixed share $$\phi$$ the previous month's deviation. A study conducted by mathematicians at Imperial College London found that first order autoregressions were best, even compared to sophisticated alternative specifications (Nason and Wei 2022, 1785). However, because I'm building these models to predict outcomes 3-5 months in advance, I estimate $$b_h$$ directly for each country at each month, allowing for $$h$$ to shift by month based on the data itself. Overlapping country and month windows can yield serial correlation, so I correct for that using standard errors are Newey-West with $$h$$ lags (Newey and West 1987).
+Most economic forecasts, including PMIs, start with a first-order autoregression, where each month keeps a fixed share $$\phi$$ of the previous month's deviation. A study conducted by mathematicians at Imperial College London found that first order autoregressions were best, even compared to sophisticated alternative specifications (Nason and Wei 2022, 1785). However, because I'm building these models to predict outcomes 3-5 months in advance, I estimate $$b_h$$ directly for each country at each month, allowing for $$h$$ to shift by month based on the data itself. Overlapping country and month windows can yield serial correlation, so I correct for that using Newey-West standard errors with $$h$$ lags (Newey and West 1987).
 
-The estimate for each country and PMI type is based on many overlapping windows over time and across countries. I use partial pooling to balance treating each country-period as unique and treating all the data as coming from one data generating process. To implement this, I build a random-effects model on a panel across countries over time with PMI data from as far back as 2008. The model estimates how much the PMI varies empirically, so that each country's estimate moves towards the panel mean as a function of its own uncertainty. In short, a country with a precise $$b_h$$ coefficient will keept most of it, while a country with an imprecise series will revert to the panel-wide $$b_h$$.
+The estimate for each country and PMI type is based on many overlapping windows over time and across countries. I use partial pooling to balance treating each country-period as unique and treating all the data as coming from one data generating process. To implement this, I build a random-effects model on a panel across countries over time with PMI data from as far back as 2008. The model estimates how much the PMI varies empirically, so that each country's estimate moves towards the panel mean as a function of its own uncertainty. In short, a country with a precise $$b_h$$ coefficient will keep most of it, while a country with an imprecise series will revert to the panel-wide $$b_h$$.
 
 ## Manufacturing PMIs are more persistent than services PMIs
 
@@ -97,13 +97,13 @@ Inside information enters into the model as a single scalar that moves the mean 
 
 ## Building uncertainty bounds
 
-I needed to build a full distribution of potential PMIs to answer the binned probability question posed by GJO. To do this, I use a Student's $$t$$ distribution, which modifies the standard normal distribution to have fatter tails, weighing extreme events as more likely to account for the uncertainty associated with complicated economic phenomena. I use the forecast's mean as center a student's $$t$$ distribution with 5 degrees of freedom, modify its standard deviation to match the model's, and derive each bin's probability as the area under the curve of each bin's bounds.
+I needed to build a full distribution of potential PMIs to answer the binned probability question posed by GJO. To do this, I use a Student's $$t$$ distribution, which modifies the standard normal distribution to have fatter tails, weighing extreme events as more likely to account for the uncertainty associated with complicated economic phenomena. I use the forecast's mean as the center of a Student's $$t$$ distribution with 5 degrees of freedom, modify its standard deviation to match the model's, and derive each bin's probability as the area under the curve of each bin's bounds.
 
 <figure>
 <img src="/images/posts/gjo-pmi-model/t-example-1.png" alt="A t distribution centered at 49.3 split into two-point bins, with the probability of each bin printed above it; the 48 to 50 bin holds 45 percent." width="100%" />
 </figure>
 
-A perfectly calibrated model assigns a probability of each event happening exactly the proportion of that event taking place, i.e. an event with a 20% forecast happens 20% of the time, 40% foretasted happens 40% of the time, etc.
+A perfectly calibrated model assigns a probability of each event happening exactly the proportion of that event taking place, i.e. an event with a 20% forecast happens 20% of the time, an event with a 40% forecast happens 40% of the time, etc.
 
 <figure>
 <img src="/images/posts/gjo-pmi-model/calibration-1.png" alt="Calibration plot: observed against predicted bin probabilities for manufacturing and services, both close to the 45-degree line." width="100%" />

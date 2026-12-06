@@ -99,7 +99,7 @@ I needed to build a full distribution of potential PMIs to answer the binned pro
 
 <figure><img src="/images/posts/gjo-pmi-model/t-example-1.png" alt="A t distribution centered at 49.3 split into two-point bins, with the probability of each bin printed above it; the 48 to 50 bin holds 45 percent." width="100%"/></figure>
 
-A perfectly calibrated model assigns a probability of each event happening exactly the proportion of that event taking place, i.e. an event with a 20% forecast happens 20% of the time, an event with a 40% forecast happens 40% of the time, etc.
+A perfectly calibrated model assigns each event a probability equal to how often it occurs, i.e. an event with a 20% forecast happens 20% of the time, an event with a 40% forecast happens 40% of the time, etc.
 
 <figure><img src="/images/posts/gjo-pmi-model/calibration-1.png" alt="Calibration plot: observed against predicted bin probabilities for manufacturing and services, both close to the 45-degree line." width="100%"/></figure>
 

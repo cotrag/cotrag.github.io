@@ -1,5 +1,5 @@
 ---
-title: "Does Inaccurate Economic News Shape Public Opinion?"
+title: "Led Astray? Inaccurate Information Does Not Consistently Shift Public Economic Sentiment"
 collection: publications
 category: manuscripts
 permalink: /publications/bls-sentiment

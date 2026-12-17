@@ -41,7 +41,7 @@ redirect_from:
 
 ## Education
 
-**Ph.D., Political Science** (expected May 2027), The Ohio State University
+**Ph.D., Political Science** (expected July 2027), The Ohio State University
 University Fellowship, 2023–24; Political Science Department Fellowship, Summer 2025 and Summer 2026
 
 **B.S., Economics & Political Science** (2021), The Ohio State University

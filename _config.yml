@@ -150,6 +150,8 @@ social:
   type                   : # Person or Organization (defaults to Person)
   name                   : # If the user or organization name differs from the site's name
   links: # An array of links to social media profiles
+    - "https://www.linkedin.com/in/connor-tragesser"
+    - "https://github.com/cotrag"
 
 
 # Analytics
@@ -185,10 +187,14 @@ exclude:
   - LICENSE
   - local
   - log
+  - markdown_generator
   - node_modules
   - package.json*
   - Rakefile
   - README
+  - talkmap.ipynb
+  - talkmap.py
+  - talkmap_out.ipynb
   - tmp
   - vendor
 keep_files:
@@ -289,6 +295,13 @@ defaults:
       layout: talk
       author_profile: true
       share: true
+
+
+  # Google Search Console verification file: keep it live, but out of the sitemap
+  - scope:
+      path: "google42f3c3458a6db2db.html"
+    values:
+      sitemap: false
 
 
 # Sass/SCSS
